@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carol's Cones — Pardeeville's Little Scoop of Heaven</title>
+  <meta name="description" content="Carol's Cones in Pardeeville, WI — hand-dipped Cedar Crest ice cream, fresh popped popcorn, sandwiches & daily specials. Located between Park and Spring Lakes. Open seasonally Thu–Sun." />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f0fafa;
+      --white: #ffffff;
+      --pastel-pink: #fce4f0;
+      --pastel-mint: #d0f0f0;
+      --pastel-blue: #d4eef8;
+      --pastel-yellow: #fdf6d0;
+      --primary: #e0257a;
+      --primary-dark: #b81d62;
+      --accent: #2aafb8;
+      --accent-dark: #1e8a92;
+      --text: #0d2e30;
+      --text-light: #2e6e74;
+      --font-display: 'Baloo 2', cursive;
+      --font-body: 'Nunito', sans-serif;
+      --radius: 20px;
+      --shadow: 0 8px 32px rgba(13,46,48,0.10);
+      --shadow-lg: 0 16px 48px rgba(13,46,48,0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(240,250,250,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--pastel-mint);
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo .cone-icon { font-size: 1.7rem; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-cta {
+      background: var(--primary);
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 50px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--primary-dark) !important; color: white !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px; height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      display: block;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #d0f0f0 0%, #e8f8f8 40%, #fce4f0 100%);
+      display: flex;
+      align-items: center;
+      padding: 100px 5vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-blobs {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      opacity: 0.35;
+      animation: blobFloat 8s ease-in-out infinite;
+    }
+
+    .blob-1 { width: 420px; height: 420px; background: #2aafb8; top: -80px; right: -60px; animation-delay: 0s; }
+    .blob-2 { width: 280px; height: 280px; background: #f472b6; bottom: 60px; right: 180px; animation-delay: -3s; }
+    .blob-3 { width: 200px; height: 200px; background: #a5f0f4; bottom: -40px; left: 120px; animation-delay: -5s; }
+
+    @keyframes blobFloat {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(6deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 2px solid var(--accent);
+      color: var(--accent-dark);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text);
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero-title .highlight { color: var(--primary); }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-top: 18px;
+      line-height: 1.6;
+      max-width: 480px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 16px rgba(224,37,122,0.30);
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--pastel-mint);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+    .hero-image-side {
+      position: absolute;
+      right: 4vw;
+      bottom: 0;
+      width: clamp(300px, 40vw, 560px);
+      z-index: 1;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+
+    .hero-ice-cream-visual {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 40px;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .stat { text-align: center; }
+    .stat .num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat .lbl {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee-wrap {
+      background: var(--accent);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-inner {
+      display: inline-flex;
+      animation: marquee 22s linear infinite;
+      gap: 0;
+    }
+
+    .marquee-inner span {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: white;
+      font-size: 1rem;
+      padding: 0 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== SECTIONS SHARED ===== */
+    section { padding: 80px 5vw; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin-top: 12px;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ===== ABOUT ===== */
+    #about {
+      background: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 48px;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-img-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--accent);
+      color: white;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 16px 22px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .about-content { padding-left: 10px; }
+
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .feature-icon.pink { background: var(--pastel-pink); }
+    .feature-icon.mint { background: var(--pastel-mint); }
+    .feature-icon.blue { background: var(--pastel-blue); }
+    .feature-icon.yellow { background: var(--pastel-yellow); }
+
+    .feature-text h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .feature-text p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    /* ===== MENU ===== */
+    #menu { background: var(--bg); }
+
+    .menu-categories {
+      display: flex;
+      gap: 12px;
+      margin: 32px 0 40px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: white;
+      border: 2px solid #b0dede;
+      color: var(--text-light);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 10px 22px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1.5px solid transparent;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--pastel-mint);
+    }
+
+    .menu-card-icon {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .menu-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .menu-card p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .menu-card .price {
+      display: inline-block;
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    /* ===== FLAVORS ===== */
+    #flavors {
+      background: white;
+    }
+
+    .flavors-intro {
+      display: flex;
+      gap: 48px;
+      align-items: flex-end;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .flavors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .flavor-chip {
+      background: var(--bg);
+      border: 2px solid #b0dede;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .flavor-chip:hover {
+      background: var(--pastel-mint);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      transform: scale(1.03);
+    }
+
+    .flavor-chip .dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dairy-free-note {
+      margin-top: 28px;
+      background: var(--pastel-mint);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 1rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ===== EXPERIENCE ===== */
+    #experience { background: var(--bg); }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .exp-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    .exp-card:hover { transform: translateY(-4px); }
+
+    .exp-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .exp-card-body { padding: 22px; }
+
+    .exp-card-body h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .exp-card-body p {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* ===== REVIEWS ===== */
+    #reviews {
+      background: linear-gradient(135deg, #d0f0f0 0%, #fce4f0 100%);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .review-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .review-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px; right: 22px;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: var(--pastel-mint);
+      line-height: 1;
+    }
+
+    .stars {
+      color: #f5a623;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .review-card p {
+      font-size: 0.97rem;
+      color: var(--text);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .reviewer {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reviewer-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--pastel-mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent-dark);
+    }
+
+    .reviewer-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .reviewer-source {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .rating-bar {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px 36px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .big-rating {
+      text-align: center;
+    }
+
+    .big-rating .num {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .big-rating .stars { font-size: 1.2rem; }
+
+    .big-rating .count { font-size: 0.85rem; color: var(--text-light); }
+
+    .platforms { display: flex; gap: 20px; flex-wrap: wrap; }
+
+    .platform-pill {
+      background: var(--bg);
+      border: 2px solid #b0dede;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===== HOURS & LOCATION ===== */
+    #visit {
+      background: white;
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 48px;
+      align-items: start;
+    }
+
+    .hours-table {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .hours-table h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #b0dede;
+      font-size: 0.97rem;
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+
+    .hours-row .day { font-weight: 700; color: var(--text); }
+
+    .hours-row .time {
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .hours-row .time.open { color: var(--accent-dark); }
+    .hours-row .time.closed { color: #7ab0b4; }
+
+    .hours-seasonal {
+      margin-top: 16px;
+      background: var(--pastel-yellow);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      background: var(--pastel-mint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .contact-text h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-text a, .contact-text p {
+      font-size: 1rem;
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-text a:hover { color: var(--primary); }
+
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 280px;
+      border: none;
+      display: block;
+    }
+
+    /* ===== SOCIAL ===== */
+    #social {
+      background: linear-gradient(135deg, var(--accent) 0%, #1e8a92 100%);
+      text-align: center;
+      padding: 60px 5vw;
+    }
+
+    #social .section-title { color: white; }
+    #social .section-sub { color: rgba(255,255,255,0.8); margin: 0 auto; text-align: center; }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      background: white;
+      color: var(--accent-dark);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .social-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #082022;
+      color: rgba(255,255,255,0.7);
+      padding: 40px 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+
+    footer p { font-size: 0.88rem; }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== ICE CREAM SVG ILLUSTRATION ===== */
+    .hero-svg { max-width: 420px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .about-grid, .visit-grid { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: 1fr 1fr; }
+      .hero-image-side { display: none; }
+      .hero-stats { gap: 20px; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: var(--white);
+        padding: 20px 5vw;
+        border-bottom: 2px solid var(--pastel-mint);
+        gap: 16px;
+        z-index: 99;
+      }
+      .hamburger { display: flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      section { padding: 60px 5vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">
+      <span class="cone-icon">🍦</span> Carol's Cones
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#flavors">Flavors</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#visit" class="nav-cta">Visit Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🌟 Pardeeville's #1 Ice Cream Shop</div>
+      <h1 class="hero-title">
+        A Little <span class="highlight">Scoop</span><br>of Heaven
+      </h1>
+      <p class="hero-sub">
+        Hand-dipped Cedar Crest ice cream, fresh-popped popcorn, sandwiches & daily specials — nestled between beautiful Park & Spring Lakes in downtown Pardeeville.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">🍦 See Our Menu</a>
+        <a href="tel:6084299000" class="btn-secondary">📞 (608) 429-9000</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="num">4.8★</div>
+          <div class="lbl">Google Rating</div>
+        </div>
+        <div class="stat">
+          <div class="num">30+</div>
+          <div class="lbl">Ice Cream Flavors</div>
+        </div>
+        <div class="stat">
+          <div class="num">Since</div>
+          <div class="lbl" style="font-size:1.1rem;font-weight:800;color:var(--text)">2017</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ice cream SVG illustration -->
+    <div class="hero-image-side">
+      <svg class="hero-svg" viewBox="0 0 420 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- scoop 3 -->
+        <ellipse cx="215" cy="160" rx="72" ry="68" fill="#2aafb8" opacity="0.85"/>
+        <!-- scoop 2 -->
+        <ellipse cx="185" cy="110" rx="78" ry="74" fill="#e0257a" opacity="0.90"/>
+        <!-- scoop 1 (top) -->
+        <ellipse cx="210" cy="55" rx="70" ry="66" fill="#a5f0f4" opacity="0.95"/>
+        <!-- chocolate chips -->
+        <circle cx="190" cy="40" r="7" fill="#c07840" opacity="0.7"/>
+        <circle cx="220" cy="60" r="5" fill="#c07840" opacity="0.7"/>
+        <circle cx="200" cy="70" r="6" fill="#c07840" opacity="0.7"/>
+        <!-- sprinkles -->
+        <rect x="168" y="95" width="14" height="5" rx="2.5" fill="#e0257a" transform="rotate(-20 168 95)"/>
+        <rect x="200" y="108" width="14" height="5" rx="2.5" fill="#2aafb8" transform="rotate(15 200 108)"/>
+        <rect x="175" y="118" width="12" height="5" rx="2.5" fill="#fce4f0" transform="rotate(-10 175 118)"/>
+        <rect x="210" y="88" width="12" height="5" rx="2.5" fill="#d0f0f0" transform="rotate(30 210 88)"/>
+        <!-- cone -->
+        <polygon points="148,185 272,185 210,460" fill="#e8a055" opacity="0.9"/>
+        <polygon points="148,185 272,185 210,460" fill="url(#conePattern)" opacity="0.4"/>
+        <!-- cone lines -->
+        <line x1="155" y1="200" x2="215" y2="445" stroke="#c07840" stroke-width="1.5" opacity="0.4"/>
+        <line x1="175" y1="185" x2="218" y2="440" stroke="#c07840" stroke-width="1.5" opacity="0.4"/>
+        <line x1="200" y1="185" x2="220" y2="435" stroke="#c07840" stroke-width="1.5" opacity="0.3"/>
+        <line x1="225" y1="185" x2="213" y2="435" stroke="#c07840" stroke-width="1.5" opacity="0.3"/>
+        <line x1="248" y1="185" x2="211" y2="438" stroke="#c07840" stroke-width="1.5" opacity="0.4"/>
+        <line x1="268" y1="192" x2="212" y2="442" stroke="#c07840" stroke-width="1.5" opacity="0.4"/>
+        <!-- horizontal waffle lines -->
+        <line x1="151" y1="205" x2="270" y2="205" stroke="#c07840" stroke-width="1.5" opacity="0.3"/>
+        <line x1="157" y1="225" x2="264" y2="225" stroke="#c07840" stroke-width="1.5" opacity="0.3"/>
+        <line x1="163" y1="248" x2="258" y2="248" stroke="#c07840" stroke-width="1.5" opacity="0.25"/>
+        <line x1="170" y1="273" x2="252" y2="273" stroke="#c07840" stroke-width="1.5" opacity="0.25"/>
+        <line x1="178" y1="300" x2="244" y2="300" stroke="#c07840" stroke-width="1.5" opacity="0.2"/>
+        <line x1="186" y1="330" x2="235" y2="330" stroke="#c07840" stroke-width="1.5" opacity="0.2"/>
+        <!-- cherry on top -->
+        <circle cx="210" cy="15" r="14" fill="#e0257a"/>
+        <path d="M210 15 Q220 -5 235 2" stroke="#3a8c4e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- drips -->
+        <path d="M248 120 Q258 140 252 160" stroke="#a5f0f4" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.8"/>
+        <path d="M175 130 Q165 150 168 168" stroke="#e0257a" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <defs>
+          <pattern id="conePattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M0 20 L20 0" stroke="#c07840" stroke-width="1" opacity="0.5"/>
+          </pattern>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-inner">
+      <span>🍦 Hand-Dipped Cedar Crest Ice Cream</span>
+      <span>🍿 Fresh Popped Popcorn</span>
+      <span>🌿 Dairy-Free Options Available</span>
+      <span>🏞️ Beautiful Lake Views</span>
+      <span>🌭 Concession Stand Favorites</span>
+      <span>⭐ 4.8 Stars on Google</span>
+      <span>👨‍👩‍👧‍👦 Family-Owned Since 2017</span>
+      <span>🛝 Kids Playground On-Site</span>
+      <span>🍦 Hand-Dipped Cedar Crest Ice Cream</span>
+      <span>🍿 Fresh Popped Popcorn</span>
+      <span>🌿 Dairy-Free Options Available</span>
+      <span>🏞️ Beautiful Lake Views</span>
+      <span>🌭 Concession Stand Favorites</span>
+      <span>⭐ 4.8 Stars on Google</span>
+      <span>👨‍👩‍👧‍👦 Family-Owned Since 2017</span>
+      <span>🛝 Kids Playground On-Site</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">✦ Our Story</div>
+    <h2 class="section-title reveal">More Than Just Ice Cream —<br>It's a Pardeeville Tradition</h2>
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=80" alt="Ice cream shop by the lake" loading="lazy" />
+        <div class="about-img-badge">Est. 2017<br>Pardeeville, WI</div>
+      </div>
+      <div class="about-content reveal">
+        <p style="font-size:1.05rem;color:var(--text-light);line-height:1.8;margin-bottom:20px;">
+          Carol's Cones was founded in 2017 by <strong>Carol, Mike, Emily, and Sarah Babcock</strong> — longtime Pardeeville residents who wanted to give their community a place where families of all ages could gather, relax, and enjoy something delicious.
+        </p>
+        <p style="font-size:1.05rem;color:var(--text-light);line-height:1.8;">
+          Nestled right between beautiful Park and Spring Lakes, our cozy shop offers stunning sunsets, a lakeside gazebo, a kids playground, and some of the best hand-dipped ice cream in Columbia County. We're more than a sweet stop — we're a summer landmark.
+        </p>
+        <div class="about-features">
+          <div class="feature-item">
+            <div class="feature-icon pink">🍦</div>
+            <div class="feature-text">
+              <h4>Premium Cedar Crest Ice Cream</h4>
+              <p>Wisconsin's finest hand-crafted ice cream brand, served in 30+ rotating flavors.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon mint">🏞️</div>
+            <div class="feature-text">
+              <h4>Stunning Lakeside Setting</h4>
+              <p>Situated between Park Lake and Spring Lake with a gazebo, green space & breathtaking sunsets.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon yellow">🫶</div>
+            <div class="feature-text">
+              <h4>Community at Heart</h4>
+              <p>Employs local students & gives back — Carol's Cones means summer for Pardeeville.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon blue">🌿</div>
+            <div class="feature-text">
+              <h4>Everyone's Welcome</h4>
+              <p>Dairy-free options available so nobody misses out on the fun.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="section-label">✦ What We Serve</div>
+    <h2 class="section-title reveal">Something for Every Craving</h2>
+    <p class="section-sub reveal">From classic scoops to concession favorites — there's always a reason to stop in.</p>
+
+    <div class="menu-grid" style="margin-top:40px;">
+      <div class="menu-card reveal">
+        <div class="menu-card-icon" style="background:var(--pastel-mint);">🍦</div>
+        <h3>Hand-Dipped Ice Cream</h3>
+        <p>Choose from 30+ Cedar Crest flavors served in a variety of cone styles — waffle, sugar, cake, and more. Singles, doubles, and triples available.</p>
+        <span class="price">Cups & Cones</span>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-icon" style="background:var(--pastel-mint);">🍨</div>
+        <h3>Sundaes & Malts</h3>
+        <p>Classic hot fudge or caramel sundaes, creamy malts blended thick & rich, and our legendary ice cream explosions with your favorite mix-ins.</p>
+        <span class="price">Sundaes & Shakes</span>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-icon" style="background:var(--pastel-yellow);">🍿</div>
+        <h3>Fresh Popped Popcorn</h3>
+        <p>Made fresh in-house with that real buttery movie theater aroma. The perfect companion to your scoop of ice cream on a warm Wisconsin evening.</p>
+        <span class="price">Snack Favorites</span>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-icon" style="background:var(--pastel-blue);">🌭</div>
+        <h3>Concession Classics</h3>
+        <p>Hot dogs, nachos with nacho cheese, soft pretzels, and more. Perfect for the whole family when you need a little something savory.</p>
+        <span class="price">Concessions</span>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-icon" style="background:var(--pastel-pink);">🥪</div>
+        <h3>Sandwiches & Specials</h3>
+        <p>A rotating menu of fresh sandwiches and daily lunch specials. Hoagies, wraps, and more — ask what's on today's board!</p>
+        <span class="price">Daily Specials</span>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-icon" style="background:var(--pastel-mint);">🌿</div>
+        <h3>Dairy-Free Options</h3>
+        <p>We believe everyone deserves a sweet treat. Ask our friendly staff about today's dairy-free selections so no one gets left out.</p>
+        <span class="price">Always Available</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLAVORS -->
+  <section id="flavors">
+    <div class="section-label">✦ Cedar Crest Ice Cream</div>
+    <div class="flavors-intro">
+      <div>
+        <h2 class="section-title reveal">30+ Flavors to<br>Fall in Love With</h2>
+        <p class="section-sub reveal">Our hand-dipped Cedar Crest selection rotates and surprises. Here are some fan favorites — ask about today's specials!</p>
+      </div>
+    </div>
+    <div class="flavors-grid reveal">
+      <div class="flavor-chip"><span class="dot" style="background:#3a60c8;"></span>Blue Moon</div>
+      <div class="flavor-chip"><span class="dot" style="background:#c07840;"></span>Big Muddy</div>
+      <div class="flavor-chip"><span class="dot" style="background:#e8c060;"></span>Pirate's Bounty</div>
+      <div class="flavor-chip"><span class="dot" style="background:#7ad890;"></span>Jumping Jersey Cow</div>
+      <div class="flavor-chip"><span class="dot" style="background:#f0f060;"></span>Key Lime Pie</div>
+      <div class="flavor-chip"><span class="dot" style="background:#e0257a;"></span>Strawberry</div>
+      <div class="flavor-chip"><span class="dot" style="background:#4a3020;"></span>Dark Chocolate</div>
+      <div class="flavor-chip"><span class="dot" style="background:#e8c060;"></span>Butter Pecan</div>
+      <div class="flavor-chip"><span class="dot" style="background:#f0d080;"></span>Vanilla Bean</div>
+      <div class="flavor-chip"><span class="dot" style="background:#d87870;"></span>Cherry Garcia</div>
+      <div class="flavor-chip"><span class="dot" style="background:#a050c8;"></span>Grape Sherbet</div>
+      <div class="flavor-chip"><span class="dot" style="background:#50b8e8;"></span>Cotton Candy</div>
+      <div class="flavor-chip"><span class="dot" style="background:#70c870;"></span>Mint Chip</div>
+      <div class="flavor-chip"><span class="dot" style="background:#c06040;"></span>Rocky Road</div>
+      <div class="flavor-chip"><span class="dot" style="background:#e8a850;"></span>Caramel Swirl</div>
+      <div class="flavor-chip"><span class="dot" style="background:#d07060;"></span>Raspberry Sorbet</div>
+      <div class="flavor-chip"><span class="dot" style="background:#e8e8a8;"></span>Lemon Custard</div>
+      <div class="flavor-chip"><span class="dot" style="background:#b87050;"></span>Cookie Dough</div>
+    </div>
+    <div class="dairy-free-note reveal">
+      <span style="font-size:1.8rem;">🌿</span>
+      <div>
+        <strong>Dairy-Free options available!</strong> Ask our scooper about today's dairy-free selections — we make sure everyone can enjoy a treat.
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">✦ The Carol's Cones Experience</div>
+    <h2 class="section-title reveal">More Than Ice Cream —<br>It's a Destination</h2>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Lake views" loading="lazy" />
+        <div class="exp-card-body">
+          <h3>🏞️ Lakeside Views</h3>
+          <p>Enjoy your cone with a view — Carol's Cones sits between Park Lake and Spring Lake, offering stunning scenery and beautiful Wisconsin sunsets.</p>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <img src="https://images.unsplash.com/photo-1559181567-c3190ca9be46?w=600&q=80" alt="Outdoor seating" loading="lazy" />
+        <div class="exp-card-body">
+          <h3>☀️ Indoor & Outdoor Seating</h3>
+          <p>Spread out in our spacious interior or soak up the sun at our outdoor tables — there's plenty of room for families of any size.</p>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <img src="https://images.unsplash.com/photo-1551024739-b92773e32b80?w=600&q=80" alt="Ice cream scoops" loading="lazy" />
+        <div class="exp-card-body">
+          <h3>🛝 Gazebo & Playground</h3>
+          <p>Kids can play at the on-site playground while parents relax in Volunteer Park's gazebo right next door — summer memories in the making.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="section-label">✦ What People Are Saying</div>
+    <h2 class="section-title reveal">Pardeeville Loves Carol's Cones</h2>
+
+    <div class="rating-bar reveal">
+      <div class="big-rating">
+        <div class="num">4.8</div>
+        <div class="stars">★★★★★</div>
+        <div class="count">Google Reviews</div>
+      </div>
+      <div class="platforms">
+        <div class="platform-pill">⭐ 4.8 Google</div>
+        <div class="platform-pill">⭐ 4.7 Yelp</div>
+        <div class="platform-pill">⭐ 4.5 TripAdvisor</div>
+        <div class="platform-pill">❤️ 98% Facebook</div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"A unique ice cream shop located between two small lakes. Service is always friendly and they have plenty of flavors to choose from. If you get to Pardeeville, make sure you stop. Carol has the best cones!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">J</div>
+          <div>
+            <div class="reviewer-name">James K.</div>
+            <div class="reviewer-source">TripAdvisor</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The ice cream selection is extensive and there are always new and amazing flavors you see nowhere else. The grounds are beautiful with lake views, a gazebo and kids playground. Highly recommended!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">M</div>
+          <div>
+            <div class="reviewer-name">Michelle R.</div>
+            <div class="reviewer-source">TripAdvisor</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Best place!! Great ice cream... everyone is super nice! Wish it was open year round lol. My mother & father-in-law look forward to coming here every time they come into town."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">B</div>
+          <div>
+            <div class="reviewer-name">Bekah R.</div>
+            <div class="reviewer-source">Yelp</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"What's NOT to like at Carol's Cones? Great ice cream, wonderful selection of flavors, delicious lunches, and friendly, happy staff. This little gem is a must-stop in Pardeeville."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">T</div>
+          <div>
+            <div class="reviewer-name">Tom W.</div>
+            <div class="reviewer-source">Nextdoor</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Stopped by for a quick ice cream — all Cedar Crest here. So many flavors! Pirate's Bounty and Jumping Jersey Cow were my favorites. Great value too — 11 of us came and it was very affordable."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">S</div>
+          <div>
+            <div class="reviewer-name">Sho R.</div>
+            <div class="reviewer-source">Yelp</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"A delightful family-run ice cream shop with great variety, plenty of parking and indoor-outdoor seating. Love to support locals(!��definite must-stop on any trip through central Wisconsin."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div>
+            <div class="reviewer-name">Amanda L.</div>
+            <div class="reviewer-source">TripAdvisor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="section-label">✦ Come See Us</div>
+    <h2 class="section-title reveal">Hours & Location</h2>
+    <p class="section-sub reveal">We're a seasonal shop — open Thursday through Sunday. Come hungry!</p>
+
+    <div class="visit-grid">
+      <div>
+        <div class="hours-table reveal">
+          <h3>🕐 Hours of Operation</h3>
+          <div class="hours-row"><span class="day">Monday</span><span class="time closed">Closed</span></div>
+          <div class="hours-row"><span class="day">Tuesday</span><span class="time closed">Closed</span></div>
+          <div class="hours-row"><span class="day">Wednesday</span><span class="time closed">Closed</span></div>
+          <div class="hours-row"><span class="day">Thursday</span><span class="time open">12:00 PM – 8:00 PM</span></div>
+          <div class="hours-row"><span class="day">Friday</span><span class="time open">12:00 PM – 8:00 PM</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="time open">12:00 PM – 8:00 PM</span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span class="time open">12:00 PM – 8:00 PM</span></div>
+        </div>
+        <div class="hours-seasonal reveal" style="margin-top:16px;">
+          ☀️ <strong>Seasonal Shop</strong> — Open spring through fall. Follow us on Facebook for opening day announcements!
+        </div>
+      </div>
+
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <h4>Address</h4>
+            <p>215 N Main St<br>Pardeeville, WI 53954</p>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <h4>Phone</h4>
+            <a href="tel:6084299000">(608) 429-9000</a>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">♿</div>
+          <div class="contact-text">
+            <h4>Accessibility</h4>
+            <p>Wheelchair accessible · Ample parking · Wi-Fi available</p>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">💳</div>
+          <div class="contact-text">
+            <h4>Payments</h4>
+            <p>Credit cards accepted · In-store pickup available</p>
+          </div>
+        </div>
+        <div class="map-embed reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.2!2d-89.2697!3d43.5396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88058b5e5f8e1a1b%3A0x1!2s215+N+Main+St%2C+Pardeeville%2C+WI+53954!5e0!3m2!1sen!2sus!4v1"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Carol's Cones location map">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL CTA -->
+  <section id="social">
+    <div class="section-label" style="color:rgba(255,255,255,0.7);justify-content:center;">✦ Stay Connected</div>
+    <h2 class="section-title">Follow Along for Updates</h2>
+    <p class="section-sub">Get the scoop on new flavors, opening day announcements, daily specials & sweet surprises.</p>
+    <div class="social-links">
+      <a href="https://www.facebook.com/carolscones2017/" target="_blank" rel="noopener" class="social-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+      <a href="https://www.instagram.com/carolsconeswi2017/" target="_blank" rel="noopener" class="social-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="url(#ig)"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="tel:6084299000" class="social-btn">
+        📞 Call (608) 429-9000
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#hero" class="footer-logo">🍦 Carol's Cones</a>
+    <p>215 N Main St, Pardeeville, WI 53954 &nbsp;·&nbsp; (608) 429-9000</p>
+    <p>© 2025 Carol's Cones. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close nav on link click
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
